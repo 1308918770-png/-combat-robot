@@ -1,0 +1,44 @@
+# 浏览器调试 profile（纯缓存，本地保留，不入库）
+_edgeprofile/
+_edgeprofile2/
+_edgeprofile3/
+
+# 探针 / 调试检查产物（本地保留，不入库）
+_probe/
+parts-check/
+探针_*
+assemble_probe.py
+
+# 顶层临时文件（本地保留，不入库）
+_motor*.png
+_garage_dump.json
+_holefind.py
+_bite曲线.json
+_锤锯_*.png
+shot_*.png
+输出_*.txt
+错误_*.txt
+
+# 备份文件（本地保留，不入库）
+*.bak
+*.bak_*
+*.bak.*
+*bak_*
+备份_*.html
+
+# 签名/构建临时产物
+*.idsig
+out_classes/
+out_dex/
+out_res/
+
+# 文档 / 对话记录（本地保留，不入库）
+*.md
+对话记录/
+.workbuddy/
+构建输出.txt
+diag_all.txt
+
+# HTML 只保留主程序 assembly_rapier.html（其余版本本地保留，不入库）
+*.html
+!assembly_rapier.html

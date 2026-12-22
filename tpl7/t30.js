@@ -1,0 +1,20 @@
+module.exports = async (api) => {
+  await api.send('Emulation.setDeviceMetricsOverride', {width:390, height:844, deviceScaleFactor:2, mobile:true});
+  await api.send('Emulation.setTouchEmulationEnabled', {enabled:true, maxTouchPoints:5});
+  await api.send('Page.reload',{});
+  await api.sleep(3000);
+  await api.eval(`(function(){var car=garage.cars.filter(function(c){return c.tpl==='4w-vert2';})[0];openCar(car.id,'arena');})()`);
+  await api.sleep(2200);
+  const st = async(t)=> console.log(t, JSON.stringify(await api.eval(`(function(){var d=Arena.dbgInput();return {hasReset:d.hasReset,resetTgt:d.resetTgt,armTgt:d.armTgt};})()`)));
+  await st('before');
+  const sb = await api.eval(`(function(){var r=document.getElementById('dSwing').getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2,w:r.width};})()`);
+  console.log('btn rect', JSON.stringify(sb));
+  await api.send('Input.dispatchMouseEvent',{type:'mousePressed',x:sb.x,y:sb.y,button:'left',clickCount:1});
+  await api.send('Input.dispatchMouseEvent',{type:'mouseReleased',x:sb.x,y:sb.y,button:'left'});
+  await api.sleep(900);
+  await st('after1');
+  await api.send('Input.dispatchMouseEvent',{type:'mousePressed',x:sb.x,y:sb.y,button:'left',clickCount:1});
+  await api.send('Input.dispatchMouseEvent',{type:'mouseReleased',x:sb.x,y:sb.y,button:'left'});
+  await api.sleep(900);
+  await st('after2');
+};

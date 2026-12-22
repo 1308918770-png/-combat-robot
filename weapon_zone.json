@@ -1,0 +1,33 @@
+{
+  "clear": 0.6,
+  "deckTop": 32,
+  "weaponRadius": 55.59,
+  "weaponHalfX": 14,
+  "weaponAxisLocal": [
+    2.8,
+    0.05
+  ],
+  "mount": {
+    "seat": [
+      -20,
+      11,
+      -69.11
+    ],
+    "port": 2,
+    "rot": [
+      0,
+      0,
+      0
+    ]
+  },
+  "axis": [
+    -20,
+    58,
+    -66.61
+  ],
+  "chordHalf": 49.14,
+  "combos": 36,
+  "x_lo": -48.6,
+  "x_hi": 42.6,
+  "z_back": -16.87
+}
